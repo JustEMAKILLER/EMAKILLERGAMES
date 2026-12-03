@@ -474,7 +474,7 @@ svg {
   top: -30px;
   padding: 0;
   pointer-events: none;
-  width: 95%;
+  width: 100%;
 }
 
 .lightrope li {
