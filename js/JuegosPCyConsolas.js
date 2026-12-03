@@ -311,7 +311,7 @@ function mostrarBoton() {
         clearInterval(animationInterval);
         isAnimating = false;
       }
-    }, 20);
+    }, 5);
   }
   // Si el scroll es menor a 800px, ocultar el botón con animación hacia abajo
   else {
@@ -325,7 +325,7 @@ function mostrarBoton() {
         clearInterval(animationInterval);
         isAnimating = false;
       }
-    }, 20);
+    }, 30);
   }
 }
 
