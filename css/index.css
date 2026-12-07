@@ -109,9 +109,9 @@ svg {
 }
 
 .cajasjuegos {
-  width: 90%;
+  width: 100%;
   max-width: 500px;
-  height: 200px;
+  height: 230px;
   border: solid 2px #000000;
   box-shadow: 2px 2px 6px var(--Bl-border-title);
   border-radius: 20px;
@@ -364,7 +364,7 @@ svg {
 #c2 .frente {
   top: 25%;
   left: 5%;
-  width: 110px;
+  width: 115px;
   height: 130px;
   animation: flotar 2.5s ease-in-out infinite alternate;
 }
