@@ -189,8 +189,8 @@ function cambiarVista() {
   const body = document.body;
   body.classList.toggle("vista-tradicional"); // Activa o desactiva la clase en el body
 
-  const uls = document.querySelectorAll("ul");
-  const lis = document.querySelectorAll("li");
+  const uls = document.querySelectorAll("ul:not(.lightrope)");
+  const lis = document.querySelectorAll("ul:not(.lightrope) li");
 
   if (body.classList.contains("vista-tradicional")) {
     // Modo lista tradicional activado
