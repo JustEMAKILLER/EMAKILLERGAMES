@@ -260,9 +260,11 @@ function agregarPrecioANombresJuegos(juego, precio) {
  * Muestra el tamaño de un juego en el DOM (como span)
  */
 function agregarTamanosAJuegos() {
-  const juegos = document.querySelectorAll("li");
+  const juegos = document.querySelectorAll("li[Tamano]"); 
   juegos.forEach((juego) => {
-    let tamano = parseFloat(juego.getAttribute("Tamano")).toFixed(2);
+    const tamanoNum = parseFloat(juego.getAttribute("Tamano"));
+    if (isNaN(tamanoNum)) return;
+    const tamano = tamanoNum.toFixed(2);
 
     /*   Vista por imágenes */
     // Eliminar contenedor de tamaño existente si hay
@@ -834,7 +836,12 @@ function crearFooter(producto, tipo) {
  * @param {HTMLElement} producto - Elemento li del juego.
  */
 function reconstruirFooter(producto) {
-  // Determinar el tipo según dónde esté el producto
+  // Ignorar elementos decorativos
+  if (producto.closest(".lightrope")) return;
+
+  // Ignorar li que no sean juegos reales (sin atributos de juego)
+  if (!producto.hasAttribute("Tamano") && !producto.hasAttribute("Tconex")) return;
+
   let tipo = "principal";
   if (producto.closest("#resultados") && !producto.closest("#regalos")) {
     tipo = "resultado";
@@ -1303,12 +1310,12 @@ function cambiarVista() {
   const isTraditional = body.classList.toggle("vista-tradicional");
 
   // Actualizar la visualización de las listas
-  document.querySelectorAll("ul").forEach((ul) => {
+  document.querySelectorAll("ul:not(.lightrope)").forEach((ul) => {
     ul.style.display = isTraditional ? "block" : "flex";
   });
 
   // Procesar cada elemento de la lista
-  document.querySelectorAll("li").forEach((li) => {
+  document.querySelectorAll("ul:not(.lightrope) li").forEach((li) => {
     if (isTraditional) {
       // Modo texto tradicional
       li.style.marginLeft = "10px";
