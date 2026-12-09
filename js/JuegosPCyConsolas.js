@@ -202,7 +202,7 @@ function agregarListenersImgBotonesMenu() {
  * y agrega el precio en el DOM y en el atributo 'title' de la imagen.
  */
 function agregarPreciosAJuegos() {
-  const juegos = document.querySelectorAll("#divJuegos li");
+  const juegos = document.querySelectorAll(".grupo-juegos  li");
   juegos.forEach((juego) => {
     let precio = 0;
     if (juego.getAttribute("Precio")) {
