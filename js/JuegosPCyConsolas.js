@@ -449,7 +449,7 @@ function agregarComoRegalo(producto) {
     return;
   }
 
-  // Calcular bono de regalo disponible
+  // Calcular bono de regalo disponible — regla: cada 1000 CUP → 300 CUP
   const cantidadDe1000 = Math.floor(PrecioJuegos / 1000);
   const bonoDisponible = cantidadDe1000 * 300;
 
@@ -665,11 +665,11 @@ function actualizarPrecioYTamano() {
   // Actualizar cantidad de regalos seleccionados
   regalosHeader.textContent = "🎁Regalos✨ " + "(" + regalos.length + ")";
 
-  // Calcular el regalo (si aplica)
+  // Calcular el regalo (si aplica) — regla: cada 1000 CUP → 300 CUP
   let textoRegalo = "";
-  if (PrecioJuegos >= 500) {
-    const cantidadDe500 = Math.floor(PrecioJuegos / 500);
-    const bonoDisponible = cantidadDe500 * 150;
+  if (PrecioJuegos >= 1000) {
+    const cantidadDe1000 = Math.floor(PrecioJuegos / 1000);
+    const bonoDisponible = cantidadDe1000 * 300;
     const bonoRestante = bonoDisponible - bonoUtilizado;
 
     textoRegalo = ` + ${bonoDisponible} CUP de regalo (${bonoUtilizado} CUP usados y ${bonoRestante} CUP restantes)`;
@@ -677,7 +677,8 @@ function actualizarPrecioYTamano() {
     calculoPrecio.textContent =
       "Precio y tamaño totales: " + PrecioTotal + " CUP; " + Math.round(TamanoTotal) + " GB" + textoRegalo;
   } else {
-    calculoPrecio.textContent = "Precio y tamaño totales: " + PrecioTotal + " CUP; " + Math.round(TamanoTotal) + " GB";
+    calculoPrecio.textContent =
+      "Precio y tamaño totales: " + PrecioTotal + " CUP; " + Math.round(TamanoTotal) + " GB";
   }
 
   // Eliminar todos los regalos que estén seleccionados si se quitan juegos del carrito
@@ -1251,11 +1252,11 @@ function enviarListado() {
     });
   }
 
-  // Calcular el regalo (si aplica)
+  // Calcular el regalo (si aplica) — regla: cada 1000 CUP → 300 CUP
   let textoRegalo = "";
-  if (PrecioJuegos >= 500) {
-    const cantidadDe500 = Math.floor(PrecioJuegos / 500);
-    const bonoDisponible = cantidadDe500 * 150;
+  if (PrecioJuegos >= 1000) {
+    const cantidadDe1000 = Math.floor(PrecioJuegos / 1000);
+    const bonoDisponible = cantidadDe1000 * 300;
 
     // Calcular bono utilizado (suma de precios de regalos)
     let bonoUtilizado = 0;
