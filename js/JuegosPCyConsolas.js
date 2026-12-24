@@ -1275,12 +1275,20 @@ function enviarListado() {
   // Preguntar al cliente si desea solicitar mensajería
   function hallarResidencia() {
     let mensajeria = confirm("¿Desea solicitar mensajería para su encargo?");
+    let montoMinimo = PrecioTotal >= 1000;
 
-    if (mensajeria && PrecioTotal >= 1000) {
+    if (mensajeria && montoMinimo) {
       // Preguntar residencia si se desea mensajería y se reúne el monto mínimo
       let residencia = prompt("¿En dónde vive? (Ingrese dirección exacta y punto de referencia si tiene)");
+
+      // Notificación para una respuesta vacía
+      if (residencia.trim() === "") {
+        alert("Por favor ingrese una respuesta válida.");
+        return false;
+      }
+
       return residencia;
-    } else if (mensajeria && !(PrecioTotal >= 1000)) {
+    } else if (mensajeria && !montoMinimo) {
       // Si se desea mensajería pero no se reúne el monto mínimo
       alert(
         `Necesita reunir un monto mínimo de 1000 CUP en los juegos que seleccione para poder solicitar mensajería.\nActualmente tiene un total de: ${PrecioTotal} CUP en dichos juegos`,
@@ -1297,7 +1305,7 @@ function enviarListado() {
     mensaje += `\n\nDeseo solicitar mensajería. Vivo en ${residencia}.`;
   }
 
-  // Si el precio total no llega al monto mínimo y se solicitó mensajería, cancelar envío
+  // Si se solicitó mensajería y el precio total no llega al monto mínimo o se ingresa una respuesta inválida, cancelar envío
   else if (residencia == false) return;
 
   // Codificar el mensaje para formato URL
