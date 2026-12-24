@@ -260,7 +260,7 @@ function agregarPrecioANombresJuegos(juego, precio) {
  * Muestra el tamaño de un juego en el DOM (como span)
  */
 function agregarTamanosAJuegos() {
-  const juegos = document.querySelectorAll("li[Tamano]"); 
+  const juegos = document.querySelectorAll("li[Tamano]");
   juegos.forEach((juego) => {
     const tamanoNum = parseFloat(juego.getAttribute("Tamano"));
     if (isNaN(tamanoNum)) return;
@@ -677,8 +677,7 @@ function actualizarPrecioYTamano() {
     calculoPrecio.textContent =
       "Precio y tamaño totales: " + PrecioTotal + " CUP; " + Math.round(TamanoTotal) + " GB" + textoRegalo;
   } else {
-    calculoPrecio.textContent =
-      "Precio y tamaño totales: " + PrecioTotal + " CUP; " + Math.round(TamanoTotal) + " GB";
+    calculoPrecio.textContent = "Precio y tamaño totales: " + PrecioTotal + " CUP; " + Math.round(TamanoTotal) + " GB";
   }
 
   // Eliminar todos los regalos que estén seleccionados si se quitan juegos del carrito
@@ -871,7 +870,7 @@ function busqueda() {
   const botonBorrarBusqueda = document.getElementById("botonBorrarBusqueda");
   const botonBorrarPrecio = document.getElementById("botonBorrarPrecio");
   const divJuegos = document.getElementById("divJuegos");
-  
+
   // Capitalizar entrada solo en el campo de búsqueda
   const capitalizado = filtroNombre
     .split(" ")
@@ -1273,25 +1272,33 @@ function enviarListado() {
   // Completar mensaje con la información hasta el momento
   mensaje += "\nPrecio y tamaño totales: " + PrecioTotal + " CUP; " + Math.round(TamanoTotal) + " GB" + textoRegalo;
 
-  // Preguntar residencia al cliente para solicitar mensajería solo si el precio total de su encargo llega a 1000 CUP o más
-  if (PrecioTotal >= 1000) {
-    function hallarResidencia() {
-      let mensajeria = confirm("¿Desea solicitar mensajería para su encargo?");
+  // Preguntar al cliente si desea solicitar mensajería
+  function hallarResidencia() {
+    let mensajeria = confirm("¿Desea solicitar mensajería para su encargo?");
 
-      if (mensajeria) {
-        let residencia = prompt("¿En dónde vive? (Ingrese dirección exacta y punto de referencia si tiene)");
-        return residencia;
-      } else return;
-    }
-
-    let residencia = hallarResidencia();
-    if (residencia) {
-      residencia = residencia.trim();
-
-      // Agregar al mensaje la información de la residencia si solicita mensajería
-      mensaje += `\n\nDeseo solicitar mensajería. Vivo en ${residencia}.`;
+    if (mensajeria && PrecioTotal >= 1000) {
+      // Preguntar residencia si se desea mensajería y se reúne el monto mínimo
+      let residencia = prompt("¿En dónde vive? (Ingrese dirección exacta y punto de referencia si tiene)");
+      return residencia;
+    } else if (mensajeria && !(PrecioTotal >= 1000)) {
+      // Si se desea mensajería pero no se reúne el monto mínimo
+      alert(
+        `Necesita reunir un monto mínimo de 1000 CUP en los juegos que seleccione para poder solicitar mensajería.\nActualmente tiene un total de: ${PrecioTotal} CUP en dichos juegos`,
+      );
+      return false;
     }
   }
+
+  let residencia = hallarResidencia();
+  if (residencia) {
+    residencia = residencia.trim();
+
+    // Agregar al mensaje la información de la residencia si se solicita mensajería y se alcanza el monto mínimo para hacerlo
+    mensaje += `\n\nDeseo solicitar mensajería. Vivo en ${residencia}.`;
+  }
+
+  // Si el precio total no llega al monto mínimo y se solicitó mensajería, cancelar envío
+  else if (residencia == false) return;
 
   // Codificar el mensaje para formato URL
   let mensajeURL = encodeURIComponent(mensaje);
